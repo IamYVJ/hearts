@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Hearts: four players, thirteen tricks, and the points you would rather not take. Plain HTML, CSS and JavaScript." />
+  <title>Hearts</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hearts.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1 class="wordmark">Hearts</h1>
+      <div class="hud" id="hud" aria-label="Scores"></div>
+      <nav class="tools" aria-label="Game controls">
+        <button class="link" id="b-new" type="button">New</button>
+        <button class="link" id="b-pause" type="button">Pause</button>
+        <button class="link" id="b-scores" type="button">Scores</button>
+        <button class="link" id="b-rules" type="button">Rules</button>
+        <button class="link" id="b-sound" type="button">Sound off</button>
+        <button class="link" id="b-theme" type="button">Theme</button>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="info">
+        <p class="label" id="meta"></p>
+        <p class="status" id="status"></p>
+      </div>
+
+      <section class="table" aria-label="Table">
+        <div class="seat seat--n" id="seat-2"></div>
+        <div class="seat seat--w" id="seat-1"></div>
+        <div class="seat seat--e" id="seat-3"></div>
+        <div class="trick" id="trick"></div>
+      </section>
+
+      <section class="mine" aria-label="Your hand">
+        <div class="hand" id="hand" role="group"></div>
+        <div class="actions"><button class="btn primary" id="b-pass" type="button" hidden>Pass</button></div>
+      </section>
+
+      <div class="overlay" id="overlay" hidden></div>
+    </main>
+
+    <footer class="fine">
+      <p>Free, static and open source. Arrow keys to browse, Enter to play. <kbd>P</kbd> pause &middot; <kbd>S</kbd> scores &middot; <kbd>?</kbd> rules</p>
+      <p class="visitor-counter" hidden><span id="visitor-count" class="visitor-count">&mdash;</span> visitors</p>
+      <p><a href="https://github.com/IamYVJ/hearts">Source</a></p>
+    </footer>
+  </div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+  <script src="engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="ui.js"></script>
+  <script src="counter.js" defer></script>
+  <script data-goatcounter="https://yvj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
